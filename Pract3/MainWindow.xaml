@@ -1,0 +1,195 @@
+﻿<Window x:Class="Pract3.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Pract3"
+        mc:Ignorable="d"
+        Title="Практическая работа №3" Height="800" Width="1100" Loaded="Window_Loaded" WindowStartupLocation="CenterScreen"
+        Background="#2D3E50">
+
+    <Grid>
+        <!-- Левая боковая панель -->
+        <Border Grid.RowSpan="5" Width="200" HorizontalAlignment="Left" Background="#1E2B38">
+            <StackPanel VerticalAlignment="Top" Margin="0,20,0,0">
+                <Border Margin="10" Height="100" Width="100" CornerRadius="50" Background="#3498DB" HorizontalAlignment="Center">
+                    <TextBlock Text="🛒" FontSize="40" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+
+                <TextBlock Text="Магазин товаров" Foreground="White" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,10"/>
+
+                <Rectangle Height="1" Fill="#3A4A5A" Margin="20,10"/>
+
+                <!-- Кнопка авторизации на боковой панели -->
+                <Button Content="🔑 Войти" Click="btnOpenAutorizationWindow_Click" FontSize="14" 
+                        Background="#3498DB" Foreground="White" BorderThickness="0" 
+                        Height="40" Margin="20,10" Cursor="Hand">
+                    <Button.Resources>
+                        <Style TargetType="Border">
+                            <Setter Property="CornerRadius" Value="5"/>
+                        </Style>
+                    </Button.Resources>
+                </Button>
+
+                <!-- Информация о пользователе на боковой панели -->
+                <Border Background="#2C3E50" Margin="20,10" Padding="10" CornerRadius="5">
+                    <TextBlock x:Name="userInfo" Foreground="White" FontSize="12" TextWrapping="Wrap"/>
+                </Border>
+            </StackPanel>
+        </Border>
+
+        <!-- Основная область -->
+        <Grid Margin="200,0,0,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="70"/>
+                <RowDefinition Height="70"/>
+                <RowDefinition Height="70"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Верхняя панель инструментов -->
+            <Border Grid.Row="0" Background="#ECF0F1" CornerRadius="0,0,0,20">
+                <Grid Margin="20,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Кнопка сортировки -->
+                    <Button x:Name="btnProductCount" Content="📊 Сортировка" Click="btnProductCount_Click" FontSize="14" 
+                            Background="#3498DB" Foreground="White" BorderThickness="0" 
+                            Height="35" Width="120" Margin="0,0,10,0" Cursor="Hand">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="5"/>
+                            </Style>
+                        </Button.Resources>
+                    </Button>
+
+                    <!-- Поле поиска -->
+                    <Border Grid.Column="1" Background="White" CornerRadius="5" Height="35" Margin="10,0">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="30"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="🔍" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#7F8C8D"/>
+                            <TextBox x:Name="tbSeatch" GotFocus="tbSeatch_GotFocus" LostFocus="tbSeatch_LostFocus" FontSize="14" 
+                                     Grid.Column="1" Background="Transparent" BorderThickness="0" Margin="5,0" 
+                                     VerticalAlignment="Center" Foreground="#2C3E50"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- Счетчик -->
+                    <Border Grid.Column="2" Background="#E74C3C" CornerRadius="5" Height="35" Padding="15,0">
+                        <TextBlock x:Name="tbSchetchik" FontSize="14" VerticalAlignment="Center" 
+                                   Foreground="White" FontWeight="Bold"/>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- Панель с функциональными кнопками -->
+            <Border Grid.Row="1" Background="#BDC3C7" CornerRadius="0">
+                <StackPanel x:Name="functionalButtons" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Button Content="➕ Добавить товар" Click="btnAddProduct_Click" FontSize="14" 
+                            Background="#27AE60" Foreground="White" BorderThickness="0" 
+                            Height="40" Width="130" Margin="5" Cursor="Hand">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="5"/>
+                            </Style>
+                        </Button.Resources>
+                    </Button>
+                    <Button Content="✏️ Редактировать" Click="btnEditProduct_Click" FontSize="14" 
+                            Background="#F39C12" Foreground="White" BorderThickness="0" 
+                            Height="40" Width="130" Margin="5" Cursor="Hand">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="5"/>
+                            </Style>
+                        </Button.Resources>
+                    </Button>
+                    <Button Content="🗑️ Удалить" Click="btnDeleteProduct_Click" FontSize="14" 
+                            Background="#E74C3C" Foreground="White" BorderThickness="0" 
+                            Height="40" Width="130" Margin="5" Cursor="Hand">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="5"/>
+                            </Style>
+                        </Button.Resources>
+                    </Button>
+                </StackPanel>
+            </Border>
+
+            <!-- Заголовок раздела -->
+            <Border Grid.Row="2" Background="#34495E" CornerRadius="0">
+                <TextBlock Text="📋 Каталог товаров" FontSize="18" FontWeight="Bold" 
+                           Foreground="White" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="20,0"/>
+            </Border>
+
+            <!-- Список товаров в виде вертикальных карточек (столбцы) -->
+            <ScrollViewer Grid.Row="3" VerticalScrollBarVisibility="Auto" Background="#ECF0F1">
+                <ListView x:Name="listView" BorderThickness="0" Background="Transparent" Margin="10">
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <Border Margin="5,5,5,10" Background="White" CornerRadius="10">
+                                <Border.Effect>
+                                    <DropShadowEffect BlurRadius="10" ShadowDepth="3" Opacity="0.2"/>
+                                </Border.Effect>
+
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="150"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="120"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <!-- Изображение товара -->
+                                    <Border Grid.Column="0" Background="#BDC3C7" CornerRadius="10,0,0,10" Padding="5">
+                                        <Image Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" MaxHeight="120" MaxWidth="140">
+                                            <Image.Source>
+                                                <Binding Path="PhotoFull">
+                                                    <Binding.TargetNullValue>
+                                                        <ImageSource>image/picture.png</ImageSource>
+                                                    </Binding.TargetNullValue>
+                                                </Binding>
+                                            </Image.Source>
+                                        </Image>
+                                    </Border>
+
+                                    <!-- Информация о товаре -->
+                                    <StackPanel Grid.Column="1" Margin="15,10">
+                                        <TextBlock Text="{Binding Path=ProductName}" FontSize="18" FontWeight="Bold" 
+                                                   Foreground="#2C3E50"/>
+                                        <TextBlock Text="{Binding Path=ProductDescription}" FontSize="14" 
+                                                   Foreground="#7F8C8D" TextWrapping="Wrap" Margin="0,5"/>
+                                        <TextBlock Text="{Binding Path=ProductManufacturer, StringFormat={}🏭 Производитель: {0}}" 
+                                                   FontSize="13" Foreground="#34495E" Margin="0,5"/>
+                                        <TextBlock Text="{Binding Path=ProductCost, StringFormat={}💰 Цена: {0:F2} ₽}" 
+                                                   FontSize="20" FontWeight="Bold" Foreground="#27AE60" 
+                                                   Margin="0,5"/>
+                                    </StackPanel>
+
+                                    <!-- Правая панель с количеством -->
+                                    <Border Grid.Column="2" Background="#34495E" CornerRadius="0,10,10,0" 
+                                            Margin="0" Padding="10" VerticalAlignment="Stretch">
+                                        <StackPanel VerticalAlignment="Center">
+                                            <TextBlock Text="Наличие" Foreground="#BDC3C7" FontSize="12" 
+                                                       HorizontalAlignment="Center"/>
+                                            <TextBlock Text="{Binding Path=ProductQuantityInStock}" 
+                                                       FontSize="24" FontWeight="Bold" Foreground="White" 
+                                                       HorizontalAlignment="Center"/>
+                                            <TextBlock Text="шт." Foreground="#BDC3C7" FontSize="12" 
+                                                       HorizontalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Border>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</Window>

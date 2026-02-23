@@ -1,0 +1,48 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="image\D036H2.jpg" />
+    <None Remove="image\D548T5.jpg" />
+    <None Remove="image\D644G3.jpg" />
+    <None Remove="image\F735F5.jpg" />
+    <None Remove="image\F835F5.jpg" />
+    <None Remove="image\F836E5.jpg" />
+    <None Remove="image\H482Y6.jpg" />
+    <None Remove="image\N835D4.jpg" />
+    <None Remove="image\N835F5.jpg" />
+    <None Remove="image\picture.png" />
+    <None Remove="image\А112Т4.jpg" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.24" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.24" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="8.0.24">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="image\D036H2.jpg" />
+    <Resource Include="image\D548T5.jpg" />
+    <Resource Include="image\D644G3.jpg" />
+    <Resource Include="image\F735F5.jpg" />
+    <Resource Include="image\F835F5.jpg" />
+    <Resource Include="image\F836E5.jpg" />
+    <Resource Include="image\H482Y6.jpg" />
+    <Resource Include="image\N835D4.jpg" />
+    <Resource Include="image\N835F5.jpg" />
+    <Resource Include="image\picture.png" />
+    <Resource Include="image\А112Т4.jpg" />
+  </ItemGroup>
+
+</Project>
